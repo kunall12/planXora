@@ -1,0 +1,37 @@
+<h1>Organizer Dashboard</h1>
+
+<% if(eventData.length === 0){ %>
+<p>You haven't created any events yet.</p>
+<% } %>
+
+<% eventData.forEach(data => { %>
+
+<div class="card">
+
+<h3><%= data.event.title %></h3>
+
+<p><strong>Location:</strong> <%= data.event.location %></p>
+
+<p><strong>Date:</strong> <%= data.event.date %></p>
+
+<p><strong>Total Registrations:</strong> <%= data.count %></p>
+
+<a href="/events/<%= data.event._id %>">View Event</a>
+
+<h4>Participants</h4>
+
+<% if(data.registrations.length === 0){ %>
+<p>No participants yet.</p>
+<% } %>
+
+<% data.registrations.forEach(reg => { %>
+
+<p><%= reg.user.name %> (<%= reg.user.email %>)</p>
+
+<% }) %>
+
+</div>
+
+<hr>
+
+<% }) %>

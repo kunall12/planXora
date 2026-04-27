@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PlanXora</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<%- include("partials/navbar") %>
+
+<div class="container">
+
+<% if(success && success.length > 0){ %>
+<div class="success"><%= success %></div>
+<% } %>
+
+<% if(error && error.length > 0){ %>
+<div class="error"><%= error %></div>
+<% } %>
+
+<%- body %>
+
+</div>
+
+</body>
+</html>

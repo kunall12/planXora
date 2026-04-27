@@ -1,0 +1,12 @@
+<h2>Participants for <%= event.title %></h2>
+
+<% registrations.forEach(reg => { %>
+
+<p>
+Name: <%= reg.user.name %>
+Email: <%= reg.user.email %>
+</p>
+
+<hr>
+
+<% }) %>

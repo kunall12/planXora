@@ -1,0 +1,68 @@
+<div class="card">
+
+<h2><%= event.title %></h2>
+
+<p><%= event.description %></p>
+
+<p><strong>Location:</strong> <%= event.location %></p>
+
+<p><strong>Date:</strong> <%= event.date %></p>
+
+<p><strong>Organizer:</strong> <%= event.createdBy.name %></p>
+
+<p><strong>Total Registrations:</strong> <%= registrationsCount %></p>
+
+</div>
+
+
+<!-- Register Button -->
+
+<% if(userId){ %>
+
+    <% if(!isRegistered){ %>
+
+        <form action="/events/<%= event._id %>/register" method="POST">
+            <button class="btn">Register for Event</button>
+        </form>
+
+    <% } else { %>
+
+        <form action="/events/<%= event._id %>/cancel-registration" method="POST">
+            <button class="btn">Cancel Registration</button>
+        </form>
+
+    <% } %>
+
+<% } %>
+
+
+<!-- Admin Delete Option -->
+
+<% if(userId && (userId === event.createdBy._id.toString() || role === "admin")){ %>
+
+<a href="/events/<%= event._id %>/edit" class="btn">Edit Event</a>
+
+<form action="/events/<%= event._id %>?_method=DELETE" method="POST">
+
+<button class="btn">Delete Event</button>
+
+</form>
+
+<% } %>
+
+
+<!-- Participants List -->
+
+<h3>Participants</h3>
+
+<% if(registrations.length === 0){ %>
+
+<p>No participants yet.</p>
+
+<% } %>
+
+<% registrations.forEach(reg => { %>
+
+<p><%= reg.user.name %> (<%= reg.user.email %>)</p>
+
+<% }) %>

@@ -1,0 +1,46 @@
+<nav class="navbar">
+
+<div class="logo">
+<a href="/">PlanXora</a>
+</div>
+
+
+<form action="/search" method="GET" class="search-form">
+
+<input 
+type="text"
+name="location"
+placeholder="Search events by location">
+
+<button type="submit">Search</button>
+
+</form>
+
+<div class="links">
+
+<a href="/events">Events</a>
+<% if(userId){ %>
+
+<a href="/create-event">Create Event</a>
+<a href="/my-events">My Events</a>
+
+<% if(isOrganizer){ %>
+<a href="/organizer-dashboard">Organizer Dashboard</a>
+<% } %>
+
+<% if(role === "admin"){ %>
+<a href="/admin">Admin</a>
+<% } %>
+
+<a href="/logout">Logout</a>
+
+<% } else { %>
+
+<a href="/login">Login</a>
+<a href="/register">Register</a>
+
+<% } %>
+
+</div>
+
+</nav>
